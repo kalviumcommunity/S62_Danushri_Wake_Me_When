@@ -5,6 +5,7 @@ import {
   ChevronRight, User, X, BellOff, UserCircle,
 } from "lucide-react";
 import API from "../lib/api";
+import { isDemo, exitDemo } from "../lib/demo";
 
 // ─── Sidebar nav link ─────────────────────────────────────────────────────────
 const NavLink = ({ to, icon: Icon, label, count, active }) => (
@@ -138,7 +139,7 @@ const Layout = ({ user, impCount = 0, afterHoursCount = 0, alerts = [], onDone, 
             background: "var(--teal-light)", border: "1px solid rgba(13,148,136,0.2)", borderRadius: "8px",
           }}>
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--teal)", display: "block", animation: "dot 2s infinite" }} />
-            <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--teal)" }}>Synced with Google</span>
+            <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--teal)" }}>{isDemo() ? "Demo calendar" : "Synced with Google"}</span>
           </div>
         </div>
 
@@ -226,6 +227,27 @@ const Layout = ({ user, impCount = 0, afterHoursCount = 0, alerts = [], onDone, 
 
       {/* Main */}
       <main style={{ marginLeft: "224px", flex: 1, padding: "36px 40px", minHeight: "100vh" }}>
+        {isDemo() && (
+          <div style={{
+            display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px",
+            padding: "10px 16px", marginBottom: "20px", borderRadius: "10px",
+            background: "var(--amber-light)", border: "1px solid rgba(180,83,9,0.2)",
+          }}>
+            <span style={{ fontSize: "13px", color: "var(--ink)" }}>
+              <strong>Demo mode:</strong> you're exploring sample meetings. Nothing here is connected to a real calendar.
+            </span>
+            <span style={{ display: "flex", gap: "8px" }}>
+              <button onClick={() => exitDemo("/signup")} style={{
+                fontSize: "12px", fontWeight: 600, padding: "6px 12px", borderRadius: "7px", cursor: "pointer",
+                border: "none", color: "#fff", background: "var(--teal)",
+              }}>Connect my calendar</button>
+              <button onClick={() => exitDemo("/")} style={{
+                fontSize: "12px", fontWeight: 600, padding: "6px 12px", borderRadius: "7px", cursor: "pointer",
+                border: "1px solid var(--border)", color: "var(--ink)", background: "transparent",
+              }}>Exit demo</button>
+            </span>
+          </div>
+        )}
         {children}
       </main>
     </div>

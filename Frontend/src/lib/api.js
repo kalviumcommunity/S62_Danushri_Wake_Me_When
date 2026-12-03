@@ -1,4 +1,5 @@
 import axios from "axios";
+import { isDemo, demoAdapter } from "./demo";
 
 // Set VITE_API_URL (e.g. in Netlify env vars) to point at your backend domain.
 export const BACKEND = import.meta.env.VITE_API_URL
@@ -13,6 +14,8 @@ const API = axios.create({
     "Cache-Control": "no-cache",
     "Pragma": "no-cache",
   },
+  // In demo mode, answer every request locally with sample data (see lib/demo.js).
+  ...(isDemo() ? { adapter: demoAdapter } : {}),
 });
 
 // On 401 → bounce back to login

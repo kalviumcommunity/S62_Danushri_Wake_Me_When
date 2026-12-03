@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { startDemo } from "./lib/demo";
 // ─── TRIAGE ANIMATION ────────────────────────────────────────────────────────
 const TRIAGE_EVENTS = [
   { title:"Urgent: Board Review",  time:"9:00 AM",  keep:true,  dot:"#059669" },
@@ -259,6 +260,9 @@ function LoginScreen() {
               </a>
               <a href="/login" className="cta-secondary" style={{display:"inline-flex",alignItems:"center",padding:"13px 26px",borderRadius:"12px",color:"#374151",fontSize:"14px",fontWeight:500,textDecoration:"none",background:"rgba(255,255,255,.88)",border:"1.5px solid rgba(203,213,225,.8)",transition:"all .2s"}}>Log in</a>
             </div>
+            <button onClick={startDemo} style={{marginTop:"14px",background:"none",border:"none",cursor:"pointer",fontSize:"13px",fontWeight:600,color:"#0d9488",textDecoration:"underline",textUnderlineOffset:"3px",animation:"fade-up .5s ease .22s both"}}>
+              ▶ Try the live demo (no sign-in needed)
+            </button>
             <div style={{marginTop:"44px",display:"flex",flexDirection:"column",alignItems:"center",gap:"6px",animation:"fade-up .5s ease .28s both"}}>
               <span style={{fontSize:"10px",color:"#94a3b8",letterSpacing:".1em",fontWeight:600,textTransform:"uppercase"}}>Scroll to explore</span>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{animation:"arrow-jump 1.4s ease-in-out infinite"}}>
@@ -382,6 +386,9 @@ function LoginScreen() {
             <h2 style={{fontFamily:"'DM Serif Display',Georgia,serif",fontSize:"30px",fontWeight:400,color:"#0f172a",marginBottom:"12px"}}>Stop attending meetings that don't need you.</h2>
             <p style={{fontSize:"14px",color:"#64748b",lineHeight:1.8,marginBottom:"28px"}}>Connect your Google Calendar, set your preferences once, and let Wake Me When do the filtering. You'll only hear from us when it actually matters.</p>
             <a href="/signup" className="cta-primary" style={{display:"inline-flex",alignItems:"center",padding:"14px 38px",borderRadius:"13px",color:"#fff",fontSize:"15px",fontWeight:600,textDecoration:"none",background:"linear-gradient(135deg,#0d9488,#0891b2)",boxShadow:"0 8px 28px rgba(13,148,136,.32)",transition:"filter .2s"}}>Connect my calendar →</a>
+            <div style={{marginTop:"12px"}}>
+              <button onClick={startDemo} style={{background:"none",border:"none",cursor:"pointer",fontSize:"13px",fontWeight:600,color:"#0d9488",textDecoration:"underline",textUnderlineOffset:"3px"}}>or try the live demo first</button>
+            </div>
             <p style={{fontSize:"11px",color:"#cbd5e1",marginTop:"14px"}}>Free to use · Google Calendar required</p>
             <p style={{fontSize:"11px",color:"#94a3b8",marginTop:"8px",lineHeight:1.7}}>
               We request read-only Google Calendar access only to find your important meetings and remind you about them.
