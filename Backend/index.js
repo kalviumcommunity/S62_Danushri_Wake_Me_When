@@ -70,9 +70,11 @@ app.use("/api", (req, res, next) => {
 });
 
 // ── MongoDB ────────────────────────────────────────────────────────────────────
+let mongoLastError = process.env.MONGODB_URI ? null : "MONGODB_URI is not set";
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log("✅ MongoDB connected"))
-  .catch(e  => console.error("❌ MongoDB error:", e));
+  .then(() => { mongoLastError = null; console.log("✅ MongoDB connected"); })
+  .catch(e  => { mongoLastError = `${e.name}: ${e.message}`; console.error("❌ MongoDB error:", e); });
+mongoose.connection.on("error", e => { mongoLastError = `${e.name}: ${e.message}`; });
 
 // ── Google OAuth ───────────────────────────────────────────────────────────────
 passport.use(new GoogleStrategy(
@@ -280,6 +282,19 @@ function isWeekend(dateTimeStr) {
 
 // ── Routes ─────────────────────────────────────────────────────────────────────
 app.get("/", (req, res) => res.send("Wake Me When ✅"));
+
+// Health check: reports DB state without exposing secrets.
+app.get("/api/health", (req, res) => {
+  const states = ["disconnected", "connected", "connecting", "disconnecting"];
+  const uri = process.env.MONGODB_URI || "";
+  res.json({
+    db: states[mongoose.connection.readyState] || "unknown",
+    dbError: mongoLastError ? mongoLastError.replace(/\/\/[^@]*@/g, "//***@") : null,
+    uriScheme: uri.split("://")[0] || null,
+    uriHost: (uri.split("@")[1] || "").split("/")[0] || null,
+    uriDatabase: ((uri.split("@")[1] || "").split("/")[1] || "").split("?")[0] || null,
+  });
+});
 
 app.get("/api/auth", passport.authenticate("google", {
   scope: [
