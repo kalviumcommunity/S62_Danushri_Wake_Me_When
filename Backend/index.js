@@ -1,6 +1,7 @@
 import express        from "express";
 import jwt            from "jsonwebtoken";
 import session        from "express-session";
+import MongoStore     from "connect-mongo";
 import passport       from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import dotenv         from "dotenv";
@@ -53,6 +54,14 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   proxy: true,
+  // Store sessions in MongoDB so logins survive server restarts / Render spin-down.
+  ...(process.env.MONGODB_URI ? {
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGODB_URI,
+      collectionName: "sessions",
+      ttl: 7 * 24 * 60 * 60,
+    }),
+  } : {}),
   cookie: {
     secure: isProd,
     sameSite: isProd ? "none" : "lax",

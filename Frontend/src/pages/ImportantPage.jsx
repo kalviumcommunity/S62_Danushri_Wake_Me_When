@@ -61,7 +61,7 @@ const ImportantPage = () => {
       <PageHeader
         title="Important Meetings"
         badge={important.length}
-        subtitle={important.length === 0 ? "No important meetings right now — enjoy the quiet." : `${important.length} meeting${important.length > 1 ? "s" : ""} flagged by AI as requiring your attention.`}
+        subtitle={important.length === 0 ? "No important meetings right now — enjoy the quiet." : `${important.length} meeting${important.length > 1 ? "s" : ""} flagged by your rules as requiring your attention.`}
         right={
           <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
             {/* Search */}
