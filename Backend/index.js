@@ -549,6 +549,12 @@ app.get("/api/all-events", ensureAuth, async (req, res) => {
     console.error("all-events error:", err?.response?.data || err.message);
     if (err?.response?.status === 401)
       return res.status(401).json({ error: "Google token expired. Please sign in again.", reauth: true });
+    if (err?.response?.status === 403) {
+      const reason = err.response.data?.error?.errors?.[0]?.reason || err.response.data?.error?.status || "";
+      if (/accessNotConfigured|SERVICE_DISABLED/i.test(reason) || /has not been used|is disabled/i.test(err.response.data?.error?.message || ""))
+        return res.status(503).json({ error: "Google Calendar API is not enabled for this app. The developer must enable it in Google Cloud." });
+      return res.status(403).json({ error: "Calendar permission was not granted. Sign in again and tick the Google Calendar checkbox on the consent screen.", reauth: true });
+    }
     res.status(500).json({ error: "Failed to fetch calendar. Check your Google connection." });
   }
 });
