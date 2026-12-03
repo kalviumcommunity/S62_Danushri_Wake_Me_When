@@ -3,7 +3,7 @@ import { Calendar, AlertTriangle, Shield, Moon } from "lucide-react";
 
 const CARDS = [
   { key: "total",      label: "Total Events",   sub: "Today & tomorrow", icon: Calendar,      color: "var(--teal)",   bg: "var(--teal-light)",   border: "rgba(13,148,136,0.18)"  },
-  { key: "important",  label: "Need Attention",  sub: "Flagged by AI",    icon: AlertTriangle, color: "var(--amber)",  bg: "var(--amber-light)",  border: "rgba(180,83,9,0.18)"    },
+  { key: "important",  label: "Need Attention",  sub: "Matched your rules", icon: AlertTriangle, color: "var(--amber)",  bg: "var(--amber-light)",  border: "rgba(180,83,9,0.18)"    },
   { key: "afterHours", label: "After Hours",     sub: "Outside work hours",icon: Moon,         color: "var(--purple)", bg: "var(--purple-light)", border: "rgba(124,58,237,0.18)"  },
   { key: "filtered",   label: "Filtered Out",    sub: "Noise suppressed", icon: Shield,        color: "#059669",       bg: "#d1fae5",             border: "rgba(5,150,105,0.18)"   },
 ];
